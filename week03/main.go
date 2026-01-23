@@ -1,13 +1,36 @@
 package main
 
-import "fmt"
+import(
+"fmt"
+"math/rand"
+"net/http"
+"time"
+)
 
 func main() {
-	// Week 03: ここに課題のコードを記述してください
-	// 詳細な課題内容はLMSで確認してください
-	
+
+
 	fmt.Println("Week 03 課題")
-	
-	// 以下に実装してください
-	
+	http.HandleFunc("/webfortune", webfortunehandler)
+	if err := http.ListenAndServe(":8080", nil); err != nil {
+		fmt.Printf("Failed to launch server: %v", err)
+	}
+
+}
+func webfortunehandler(w http.ResponseWriter, r *http.Request){
+var fortune string = "おみくじ"
+seed := time.Now().UnixNano()
+d := rand.New(rand.NewSource(seed))
+var num float32 = d.Float32()
+if(num < 0.33){
+fortune = "大吉"
+}else if(num>= 0.33 && num < 0.66) {
+fortune ="中吉"
+}else if(num>= 0.66) {
+fortune ="小吉"
+}
+fmt.Fprintln(w, fortune)
+
+
+
 }
